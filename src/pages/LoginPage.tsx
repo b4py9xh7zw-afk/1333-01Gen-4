@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Plane, Star, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import AnnouncementBar from '../components/AnnouncementBar';
@@ -6,9 +7,28 @@ import LoginForm from '../components/login/LoginForm';
 import PointsCard from '../components/PointsCard';
 import TripReminder from '../components/TripReminder';
 import QuickServices from '../components/QuickServices';
+import ChangeFlightModal from '../components/ChangeFlightModal';
+import TripDetailModal from '../components/TripDetailModal';
+import ComingSoonModal from '../components/ComingSoonModal';
 
 const LoginPage = () => {
   const { t, isOverseas, language } = useLanguage();
+
+  const [changeFlightOpen, setChangeFlightOpen] = useState(false);
+  const [tripDetailOpen, setTripDetailOpen] = useState(false);
+  const [comingSoonOpen, setComingSoonOpen] = useState(false);
+  const [comingSoonFeature, setComingSoonFeature] = useState('');
+
+  const handleServiceClick = (id: string, label: string, isImplemented: boolean) => {
+    if (id === 'change') {
+      setChangeFlightOpen(true);
+    } else if (id === 'checkin') {
+      setTripDetailOpen(true);
+    } else if (!isImplemented) {
+      setComingSoonFeature(label);
+      setComingSoonOpen(true);
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col relative z-10">
@@ -77,8 +97,8 @@ const LoginPage = () => {
               <LoginForm />
               
               <div className="grid md:grid-cols-2 gap-6">
-                <TripReminder />
-                <QuickServices />
+                <TripReminder onViewDetail={() => setTripDetailOpen(true)} />
+                <QuickServices onServiceClick={handleServiceClick} />
               </div>
             </div>
           </div>
@@ -101,6 +121,22 @@ const LoginPage = () => {
           <span className="text-sm">Welcome! English interface available.</span>
         </div>
       )}
+
+      <ChangeFlightModal
+        isOpen={changeFlightOpen}
+        onClose={() => setChangeFlightOpen(false)}
+      />
+
+      <TripDetailModal
+        isOpen={tripDetailOpen}
+        onClose={() => setTripDetailOpen(false)}
+      />
+
+      <ComingSoonModal
+        isOpen={comingSoonOpen}
+        onClose={() => setComingSoonOpen(false)}
+        featureName={comingSoonFeature}
+      />
     </div>
   );
 };

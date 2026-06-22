@@ -2,7 +2,11 @@ import { Plane, Clock, MapPin, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { mockTripInfo } from '../data/mockData';
 
-const TripReminder = () => {
+interface TripReminderProps {
+  onViewDetail: () => void;
+}
+
+const TripReminder = ({ onViewDetail }: TripReminderProps) => {
   const { t, language } = useLanguage();
   const trip = mockTripInfo;
 
@@ -28,7 +32,9 @@ const TripReminder = () => {
           <div className="text-center">
             <div className="text-2xl font-bold text-white font-display">{trip.departureTime}</div>
             <div className="text-sm text-navy-400 mt-1">{trip.departureCode}</div>
-            <div className="text-xs text-navy-500 mt-0.5 max-w-24 truncate">{trip.departure}</div>
+            <div className="text-xs text-navy-500 mt-0.5 max-w-24 truncate" title={trip.departure}>
+              {language === 'zh' ? trip.departure : trip.departureCode}
+            </div>
           </div>
 
           <div className="flex-1 px-4 flex flex-col items-center">
@@ -45,7 +51,9 @@ const TripReminder = () => {
           <div className="text-center">
             <div className="text-2xl font-bold text-white font-display">{trip.arrivalTime}</div>
             <div className="text-sm text-navy-400 mt-1">{trip.arrivalCode}</div>
-            <div className="text-xs text-navy-500 mt-0.5 max-w-24 truncate">{trip.arrival}</div>
+            <div className="text-xs text-navy-500 mt-0.5 max-w-24 truncate" title={trip.arrival}>
+              {language === 'zh' ? trip.arrival : trip.arrivalCode}
+            </div>
           </div>
         </div>
       </div>
@@ -65,7 +73,10 @@ const TripReminder = () => {
         )}
       </div>
 
-      <button className="w-full py-2.5 rounded-lg bg-navy-700/50 text-white text-sm font-medium hover:bg-navy-600/50 transition-all flex items-center justify-center gap-2">
+      <button
+        onClick={onViewDetail}
+        className="w-full py-2.5 rounded-lg bg-navy-700/50 text-white text-sm font-medium hover:bg-navy-600/50 transition-all flex items-center justify-center gap-2 active:scale-98"
+      >
         {t.trip.detail}
         <ChevronRight className="w-4 h-4" />
       </button>
